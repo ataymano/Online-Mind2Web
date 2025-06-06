@@ -1,4 +1,4 @@
-from utils import encode_image
+from webeval.benchmarks.om2w.impl.src.utils import encode_image
 from PIL import Image
 
 def Autonomous_eval(task, last_actions, images_path):

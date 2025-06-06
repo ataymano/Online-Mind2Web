@@ -1,4 +1,4 @@
-from utils import encode_image
+from webeval.benchmarks.om2w.impl.src.utils import encode_image
 from PIL import Image
 
 def AgentTrek_eval(task, last_actions, thoughts, images_path):
