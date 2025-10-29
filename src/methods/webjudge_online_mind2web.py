@@ -2,7 +2,6 @@ from webeval.benchmarks.om2w.impl.src.utils import encode_image
 from PIL import Image
 import re
 import asyncio
-MAX_IMAGE =50
 
 async def identify_key_points(task, model):
     system_msg = """You are an expert tasked with analyzing a given task to identify the key points explicitly stated in the task description.
@@ -85,7 +84,7 @@ The snapshot of the web page is shown in the image."""
     responses = await model.agenerate(messages)
     return responses[0]
 
-async def WebJudge_Online_Mind2Web_eval(task, last_actions, images_path, model, score_threshold):
+async def WebJudge_Online_Mind2Web_eval(task, last_actions, images_path, model, score_threshold, max_images=50):
     system_msg = """You are an expert in evaluating the performance of a web navigation agent. The agent is designed to help a human user navigate a website to complete a task. Given the user's task, the agent's action history, key points for task completion, some potentially important web pages in the agent's trajectory and their reasons, your goal is to determine whether the agent has completed the task and achieved all requirements.
 
 Your response must strictly follow the following evaluation criteria!
@@ -161,8 +160,8 @@ The potentially important snapshots of the webpage in the agent's trajectory and
             if thought != "":
                 whole_thoughts.append(thought)
 
-    whole_content_img = whole_content_img[:MAX_IMAGE]
-    whole_thoughts = whole_thoughts[:MAX_IMAGE]
+    whole_content_img = whole_content_img[:max_images]
+    whole_thoughts = whole_thoughts[:max_images]
     if len(whole_content_img) == 0:
         prompt = """User Task: {task}
 
